@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import useFetchData from "../Hook/useFetchData";
 
 function Posts() {
   const [posts, setPosts] = useState([]);
@@ -29,6 +30,7 @@ function Posts() {
   return (
     <div className="container">
       <h2>Posts</h2>
+      <button onClick={refetch}>Refresh Posts</button>
       <ul>
         {posts.map((post) => (
           <li key={post.id}>{post.title}</li>
